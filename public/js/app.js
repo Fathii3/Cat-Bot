@@ -119,9 +119,52 @@ const QUICK_PILLS = {
   ]
 };
 
+const FAQ_ITEMS = {
+  en: [
+    {
+      icon: "layers",
+      title: "FINARA POS & Offline-First Architecture",
+      desc: "Local SQLite storage, Gemini AI integration, and PDF/Excel reporting",
+      prompt: "Can you explain the architecture and technical solutions in Fathi Fadhil's featured projects?"
+    },
+    {
+      icon: "cpu",
+      title: "Tech Stack & System Specialization",
+      desc: "Flutter, Dart, Next.js 14, TypeScript, Laravel 13, Supabase, Cloud Release",
+      prompt: "What technologies, programming languages, and frameworks does Fathi Fadhil master?"
+    },
+    {
+      icon: "award",
+      title: "Official Credentials & Experience",
+      desc: "Google Developer Groups, Huawei HCIA-AI, IBM SkillsBuild",
+      prompt: "What professional certifications, credentials, and work experience does Fathi Fadhil have?"
+    }
+  ],
+  id: [
+    {
+      icon: "layers",
+      title: "FINARA POS & Arsitektur Offline-First",
+      desc: "Sinkronisasi lokal SQLite, integrasi Gemini AI, dan pelaporan",
+      prompt: "Boleh ceritakan arsitektur dan solusi teknis pada proyek-proyek unggulan Fathi Fadhil?"
+    },
+    {
+      icon: "cpu",
+      title: "Tech Stack & Spesialisasi Sistem",
+      desc: "Flutter, Dart, Next.js 14, TypeScript, Laravel 13, Supabase, Cloud Rilis",
+      prompt: "Teknologi, bahasa pemrograman, dan framework apa saja yang dikuasai oleh Fathi Fadhil?"
+    },
+    {
+      icon: "award",
+      title: "Kredensial & Pengalaman Resmi",
+      desc: "Google Developer Groups, Huawei HCIA-AI, IBM SkillsBuild",
+      prompt: "Apa saja sertifikasi profesional, lisensi, dan pengalaman kerja yang dimiliki oleh Fathi Fadhil?"
+    }
+  ]
+};
+
 // Pengelolaan kuota bergulir 12 jam (WIB / GMT+7)
 function formatWibTime(timestamp) {
-  if (!timestamp) return '12 jam lagi';
+  if (!timestamp) return isEn ? 'in 12 hours' : '12 jam lagi';
   try {
     const formatter = new Intl.DateTimeFormat('id-ID', {
       timeZone: 'Asia/Jakarta',
@@ -498,6 +541,11 @@ function updateQuotaUI() {
     }
   }
 
+  const settingsBadge = document.getElementById('settings-quota-badge');
+  if (settingsBadge) {
+    settingsBadge.textContent = isEn ? `${qText} Quota` : `${qText} Kuota`;
+  }
+
   const input = document.getElementById('chat-input');
   if (remainingQuota <= 0) {
     const nextReset = getNextResetTimeWib();
@@ -539,17 +587,23 @@ function setLanguage(toEn, savePref = true) {
     } catch (_) { }
   }
   if (activeSessionId && sessions[activeSessionId]) {
-    sessions[activeSessionId].lang = isEn ? 'en' : 'id';
+    const sess = sessions[activeSessionId];
+    sess.lang = isEn ? 'en' : 'id';
+    if (sess.title === "Chat Baru" || sess.title === "Obrolan Baru" || sess.title === "New Chat") {
+      sess.title = isEn ? "New Chat" : "Obrolan Baru";
+      const navTitle = document.getElementById('nav-session-title');
+      if (navTitle) navTitle.textContent = sess.title;
+    }
     saveSessions();
   }
   updateLanguageUI();
-  renderHeroCards();
-  renderQuickPills();
+  renderSessionsList();
   updateQuotaUI();
   resetSlideState();
 }
 
 function updateLanguageUI() {
+  document.documentElement.lang = isEn ? 'en' : 'id';
   document.querySelectorAll('.lang-btn-en').forEach(el => el.classList.toggle('active', isEn));
   document.querySelectorAll('.lang-btn-id').forEach(el => el.classList.toggle('active', !isEn));
   const elEn = document.getElementById('lang-en');
@@ -563,6 +617,33 @@ function updateLanguageUI() {
     brandStatus.textContent = "Online";
   }
   document.getElementById('txt-thinking-label').textContent = isEn ? "Analyzing portfolio knowledge base..." : "Menganalisis basis pengetahuan portofolio...";
+
+  const heroSubtitle = document.getElementById('hero-subtitle');
+  if (heroSubtitle) heroSubtitle.textContent = isEn
+    ? "Explore Fathi Fadhil's Engineering & Portfolio"
+    : "Eksplorasi Rekayasa & Portofolio Fathi Fadhil";
+
+  const heroDossierDesc = document.getElementById('hero-dossier-desc');
+  if (heroDossierDesc) heroDossierDesc.textContent = isEn
+    ? "Official interactive assistant for system architecture (FINARA, SKM Langkat, Dist), Flutter mobile engineering, modern tech stack, and production release workflows."
+    : "Asisten interaktif resmi seputar arsitektur sistem (FINARA, SKM Langkat, Dist), implementasi mobile Flutter, tech stack modern, dan alur rilis produksi.";
+
+  const txtFeatTitle = document.getElementById('txt-features-title');
+  if (txtFeatTitle) txtFeatTitle.textContent = isEn ? "Featured Topics & Capabilities" : "Fitur & Topik Unggulan";
+  const txtFeatDesc = document.getElementById('txt-features-desc');
+  if (txtFeatDesc) txtFeatDesc.textContent = isEn
+    ? "Explore system architectures and technology implementations"
+    : "Telusuri arsitektur sistem dan implementasi teknologi";
+
+  const txtFaqTitle = document.getElementById('txt-faq-title');
+  if (txtFaqTitle) txtFaqTitle.textContent = isEn ? "Frequently Asked Questions (FAQ)" : "Pertanyaan Umum (FAQ)";
+  const txtFaqDesc = document.getElementById('txt-faq-desc');
+  if (txtFaqDesc) txtFaqDesc.textContent = isEn
+    ? "Quick topics to start a conversation right away"
+    : "Pilihan topik cepat untuk langsung mulai diskusi";
+
+  const txtCtaMain = document.getElementById('txt-cta-main');
+  if (txtCtaMain) txtCtaMain.textContent = isEn ? "Start Asking Fetty Assistant" : "Mulai Tanya Fetty Assistant";
 
   const txtBtnDl = document.getElementById('txt-btn-download');
   if (txtBtnDl) txtBtnDl.textContent = isEn ? "Download Chat" : "Unduh Obrolan";
@@ -603,6 +684,59 @@ function updateLanguageUI() {
 
   renderHeroCards();
   renderQuickPills();
+  renderFaqList();
+}
+
+function renderFaqList() {
+  const container = document.getElementById('settings-group-card');
+  if (!container) return;
+  container.innerHTML = '';
+  const items = isEn ? FAQ_ITEMS.en : FAQ_ITEMS.id;
+
+  items.forEach((item) => {
+    const row = document.createElement('div');
+    row.className = 'settings-row';
+    row.innerHTML = `
+      <div class="settings-icon-circle flex-center">
+        <i data-lucide="${escapeHtml(item.icon)}"></i>
+      </div>
+      <div class="settings-content">
+        <div class="settings-row-title">${escapeHtml(item.title)}</div>
+        <div class="settings-row-desc">${escapeHtml(item.desc)}</div>
+      </div>
+      <div class="settings-action">
+        <i data-lucide="chevron-right" class="settings-chevron"></i>
+      </div>
+    `;
+    row.onclick = () => sendUserMessage(item.prompt);
+    container.appendChild(row);
+
+    const divider = document.createElement('div');
+    divider.className = 'settings-divider';
+    container.appendChild(divider);
+  });
+
+  const quotaRow = document.createElement('div');
+  quotaRow.className = 'settings-row';
+  quotaRow.innerHTML = `
+    <div class="settings-icon-circle flex-center">
+      <i data-lucide="shield-check"></i>
+    </div>
+    <div class="settings-content">
+      <div class="settings-row-title">${isEn ? 'Session Quota & Privacy' : 'Batas Kuota Sesi & Privasi'}</div>
+      <div class="settings-row-desc">${isEn ? '5 questions per cycle with automatic 12-hour reset (WIB)' : '5 percakapan per siklus dengan reset otomatis 12 jam (WIB)'}</div>
+    </div>
+    <div class="settings-action">
+      <span class="settings-badge" id="settings-quota-badge">${remainingQuota}/5 ${isEn ? 'Quota' : 'Kuota'}</span>
+      <i data-lucide="chevron-right" class="settings-chevron"></i>
+    </div>
+  `;
+  quotaRow.onclick = showQuotaExceededModal;
+  container.appendChild(quotaRow);
+
+  if (window.lucide) {
+    try { lucide.createIcons(); } catch (_) { }
+  }
 }
 
 // Render hero & kartu direktori
@@ -831,15 +965,17 @@ function downloadSessionTxt(e, sid) {
   });
 
   let content = `${border}\n`;
-  content += `FETTY ASSISTANT · RIWAYAT PERCAKAPAN PORTFOLIO\n`;
-  content += `Judul Sesi   : ${sess.title}\n`;
-  content += `Waktu Sesi   : ${sess.created || '-'}\n`;
-  content += `Diunduh Pada : ${nowStr}\n`;
+  content += isEn
+    ? `FETTY ASSISTANT · PORTFOLIO CHAT HISTORY\n`
+    : `FETTY ASSISTANT · RIWAYAT PERCAKAPAN PORTFOLIO\n`;
+  content += `${isEn ? 'Session Title' : 'Judul Sesi   '}: ${sess.title}\n`;
+  content += `${isEn ? 'Session Time ' : 'Waktu Sesi   '}: ${sess.created || '-'}\n`;
+  content += `${isEn ? 'Downloaded At' : 'Diunduh Pada '}: ${nowStr}\n`;
   content += `Website      : https://fathifadhil.me\n`;
   content += `${border}\n\n`;
 
   sess.messages.forEach((m, idx) => {
-    const roleLabel = m.role === 'user' ? '👤 PENGGUNA' : '🐱 FETTY ASSISTANT';
+    const roleLabel = m.role === 'user' ? (isEn ? '👤 USER' : '👤 PENGGUNA') : '🐱 FETTY ASSISTANT';
     content += `[${m.time || ''}] ${roleLabel}:\n`;
     content += `${m.content.trim()}\n\n`;
     if (idx < sess.messages.length - 1) {
@@ -848,7 +984,9 @@ function downloadSessionTxt(e, sid) {
   });
 
   content += `${border}\n`;
-  content += `Akhir riwayat percakapan. Jelajahi portofolio lengkap di https://fathifadhil.me\n`;
+  content += isEn
+    ? `End of chat history. Explore the full portfolio at https://fathifadhil.me\n`
+    : `Akhir riwayat percakapan. Jelajahi portofolio lengkap di https://fathifadhil.me\n`;
   content += `${border}\n`;
 
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });

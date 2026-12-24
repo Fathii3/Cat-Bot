@@ -137,12 +137,12 @@
                 <div class="hero-dossier-meta">
                   <div class="hero-dossier-tag">
                     <span class="status-dot"></span>
-                    <span id="txt-brand-status">Online</span>
+                    <span>Online</span>
                   </div>
                   <span class="hero-dossier-sub">Fathi Fadhil · Software Engineer</span>
                 </div>
               </div>
-              <p class="hero-dossier-desc">
+              <p class="hero-dossier-desc" id="hero-dossier-desc">
                 Asisten interaktif resmi seputar arsitektur sistem (FINARA, SKM Langkat, Dist), implementasi mobile
                 Flutter, tech stack modern, dan alur rilis produksi.
               </p>
@@ -152,8 +152,8 @@
             <!-- 3. Kartu fitur -->
             <div class="section-block" id="section-features">
               <div class="section-heading-wrap">
-                <h2 class="section-title">Fitur & Topik Unggulan</h2>
-                <p class="section-desc">Telusuri arsitektur sistem dan implementasi teknologi</p>
+                <h2 class="section-title" id="txt-features-title">Fitur & Topik Unggulan</h2>
+                <p class="section-desc" id="txt-features-desc">Telusuri arsitektur sistem dan implementasi teknologi</p>
               </div>
               <div class="hero-cards-grid" id="hero-cards-container"></div>
             </div>
@@ -161,69 +161,10 @@
             <!-- 4. Daftar gaya pengaturan (FAQ) -->
             <div class="section-block" id="section-faq">
               <div class="section-heading-wrap">
-                <h2 class="section-title">Pertanyaan Umum (FAQ)</h2>
-                <p class="section-desc">Pilihan topik cepat untuk langsung mulai diskusi</p>
+                <h2 class="section-title" id="txt-faq-title">Pertanyaan Umum (FAQ)</h2>
+                <p class="section-desc" id="txt-faq-desc">Pilihan topik cepat untuk langsung mulai diskusi</p>
               </div>
-              <div class="settings-group-card" id="settings-group-card">
-                <div class="settings-row"
-                  onclick="sendUserMessage('Boleh ceritakan arsitektur dan solusi teknis pada proyek-proyek unggulan Fathi Fadhil?')">
-                  <div class="settings-icon-circle flex-center">
-                    <i data-lucide="layers"></i>
-                  </div>
-                  <div class="settings-content">
-                    <div class="settings-row-title">FINARA POS & Arsitektur Offline-First</div>
-                    <div class="settings-row-desc">Sinkronisasi lokal SQLite, integrasi Gemini AI, dan pelaporan</div>
-                  </div>
-                  <div class="settings-action">
-                    <i data-lucide="chevron-right" class="settings-chevron"></i>
-                  </div>
-                </div>
-                <div class="settings-divider"></div>
-
-                <div class="settings-row"
-                  onclick="sendUserMessage('Teknologi, bahasa pemrograman, dan framework apa saja yang dikuasai oleh Fathi Fadhil?')">
-                  <div class="settings-icon-circle flex-center">
-                    <i data-lucide="cpu"></i>
-                  </div>
-                  <div class="settings-content">
-                    <div class="settings-row-title">Tech Stack & Spesialisasi Sistem</div>
-                    <div class="settings-row-desc">Flutter, Dart, Next.js 14, TypeScript, Supabase, Cloud Rilis</div>
-                  </div>
-                  <div class="settings-action">
-                    <i data-lucide="chevron-right" class="settings-chevron"></i>
-                  </div>
-                </div>
-                <div class="settings-divider"></div>
-
-                <div class="settings-row"
-                  onclick="sendUserMessage('Apa saja sertifikasi profesional, lisensi, dan pengalaman kerja yang dimiliki oleh Fathi Fadhil?')">
-                  <div class="settings-icon-circle flex-center">
-                    <i data-lucide="award"></i>
-                  </div>
-                  <div class="settings-content">
-                    <div class="settings-row-title">Kredensial & Pengalaman Resmi</div>
-                    <div class="settings-row-desc">Google Developer Groups, Huawei HCIA-AI, IBM SkillsBuild</div>
-                  </div>
-                  <div class="settings-action">
-                    <i data-lucide="chevron-right" class="settings-chevron"></i>
-                  </div>
-                </div>
-                <div class="settings-divider"></div>
-
-                <div class="settings-row" onclick="showQuotaExceededModal()">
-                  <div class="settings-icon-circle flex-center">
-                    <i data-lucide="shield-check"></i>
-                  </div>
-                  <div class="settings-content">
-                    <div class="settings-row-title">Batas Kuota Sesi & Privasi</div>
-                    <div class="settings-row-desc">5 percakapan per siklus dengan reset otomatis 12 jam (WIB)</div>
-                  </div>
-                  <div class="settings-action">
-                    <span class="settings-badge" id="settings-quota-badge">5/5 Kuota</span>
-                    <i data-lucide="chevron-right" class="settings-chevron"></i>
-                  </div>
-                </div>
-              </div>
+              <div class="settings-group-card" id="settings-group-card"></div>
             </div>
 
             <!-- 5. CTA (Tombol utama pill selebar penuh) -->
@@ -319,7 +260,7 @@
 
   <div id="toast-container" class="toast-container"></div>
 
-  <script src="/js/app.js?v=1.2.0"></script>
+  <script src="/js/app.js?v=1.3.0"></script>
 </body>
 
 </html>
